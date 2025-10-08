@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Generator</title>
+    <style>
+        body {
+            background-color: rgb(255, 255, 255);
+            color: black;
+
+        }
+
+        button {
+            cursor: pointer;
+            background-color: rgb(102 139 78);
+            color: white;
+            height: 40px;
+            width: 180px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: rgb(85, 120, 65);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <h1>Employee Generator</h1>
+
+
+    <button id="generateBtn">Generate Employee</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        document.getElementById("generateBtn").addEventListener("click", async () => {
+            const res = await fetch("/generate", {method: "POST"})
+            const data = await res.json()
+            document.getElementById("output").textContent = JSON.stringify(data, null, 2)
+        })
+    </script>
+</body>
+
+</html>
